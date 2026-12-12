@@ -164,6 +164,8 @@ textarea{min-height:120px;resize:vertical}
 #toast.on{opacity:1}
 .fade{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .note{font-size:13px;color:var(--mu);line-height:1.45}
+.credit{margin-top:auto;padding:16px 0 2px;text-align:center;font-size:13px;color:var(--mu);opacity:.75}
+.foot+.credit,.center+.credit,.home+.credit{margin-top:0}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -265,7 +267,8 @@ const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const every=(f,ms)=>ivs.push(setInterval(f,ms));
 function clearT(){timers.forEach(clearTimeout);ivs.forEach(clearInterval);timers=[];ivs=[]}
 function go(s){clearT();closeModal();cur=s;render();window.scrollTo(0,0)}
-function render(){clearT();app.innerHTML=SCR[cur]();app.firstElementChild?.classList.add('fade');AFTER[cur]?.()}
+const CREDIT='<p class="credit">Erstellt von Gabriel Korkis</p>';
+function render(){clearT();app.innerHTML=SCR[cur]()+CREDIT;app.firstElementChild?.classList.add('fade');AFTER[cur]?.()}
 const col=p=>/^#[0-9a-f]{6}$/i.test(p.color)?p.color:PAL[0];
 const av=(p,sz)=>`<span class="av" style="background:${col(p)}${sz?`;width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px`:''}">${esc(SYM.includes(p.av)&&p.av?p.av:(p.name||'?').charAt(0).toUpperCase())}</span>`;
 const chev=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`;
